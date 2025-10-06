@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gayatri - Developer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ✨ Animated gradient background */
+    body {
+      background: linear-gradient(120deg, #000021, #0a004a, #200057);
+      background-size: 400% 400%;
+      animation: gradientMove 12s ease infinite;
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+    }
+
+    @keyframes gradientMove {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      height: 70px;
+      background-color: rgba(20, 13, 80, 0.8);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 0 15px rgba(111, 158, 255, 0.2);
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: center;
+    }
+
+    nav ul li {
+      list-style: none;
+      margin: 0 32px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      transition: 0.3s;
+      font-weight: 500;
+    }
+
+    nav ul li a:hover {
+      color: #6f9eff;
+      text-shadow: 0 0 10px #6f9eff;
+    }
+
+    main hr {
+      border: 0;
+      background: #8179b2;
+      height: 1.2px;
+      margin: 60px 84px;
+    }
+
+    .left {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #a48add;
+      text-shadow: 0 0 10px rgba(111, 158, 255, 0.7);
+    }
+
+    .firstSection {
+      display: flex;
+      justify-content: space-around;
+      margin: 50px 0;
+      align-items: center;
+      animation: fadeIn 2s ease;
+    }
+
+    .firstSection>div {
+      width: 30%;
+    }
+
+    .leftSection {
+      font-size: 2rem;
+      margin: 70px 0;
+    }
+
+    .leftSection .btn {
+      padding: 15px;
+      margin-top: 10px;
+      background-color: #2a0079;
+      border: 2px solid #6f9eff;
+      border-radius: 10px;
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      box-shadow: 0 0 10px rgba(111, 158, 255, 0.3);
+    }
+
+    .leftSection .btn:hover {
+      background-color: #653c8b;
+      box-shadow: 0 0 25px rgba(111, 158, 255, 0.9);
+      transform: scale(1.05);
+    }
+
+    .leftSection.buttons {
+      padding: 50px 0;
+    }
+
+    .rightSection {
+      width: 200%;
+      margin: 50px 0;
+      filter: drop-shadow(0 0 15px #653c8b);
+      transition: 0.5s;
+    }
+
+    .rightSection img:hover {
+      transform: scale(1.05);
+      filter: drop-shadow(0 0 25px #6f9eff);
+    }
+
+    .purple {
+      color: rgb(166, 109, 255);
+      text-shadow: 0 0 10px rgba(166, 109, 255, 0.8);
+    }
+
+    .text-gray {
+      color: gray;
+    }
+
+    #element {
+      color: #6f9eff;
+      text-shadow: 0 0 10px #6f9eff;
+    }
+
+    .secondSection {
+      max-width: 100%;
+      margin: auto;
+      padding: 50px;
+      text-align: center;
+      animation: fadeUp 1.5s ease;
+    }
+
+    .secondSection h1 {
+      font-size: 2rem;
+      margin-bottom: 40px;
+      color: #a48add;
+      text-shadow: 0 0 15px rgba(166, 109, 255, 0.8);
+    }
+
+    .timeline {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 50px;
+      overflow-x: auto;
+      padding: 20px 0;
+      position: relative;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 70px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background-color: rgba(255, 255, 255, 0.3);
+      z-index: 0;
+    }
+
+    .timeline-item {
+      flex: 0 0 auto;
+      width: 200px;
+      position: relative;
+      background-color: rgba(11, 11, 68, 0.8);
+      padding: 20px;
+      border-radius: 15px;
+      color: white;
+      text-align: center;
+      transition: 0.4s ease;
+      box-shadow: 0 0 10px rgba(111, 158, 255, 0.3);
+    }
+
+    .timeline-item:hover {
+      transform: scale(1.1);
+      background-color: #2a0079;
+      box-shadow: 0 0 25px rgba(166, 109, 255, 0.9);
+    }
+
+    .timeline-item img {
+      width: 45px;
+      height: 45px;
+      background: white;
+      border-radius: 50%;
+      margin-bottom: 10px;
+    }
+
+    .timeline-item h3 {
+      font-size: 1rem;
+      margin: 10px 0;
+      color: #a48add;
+    }
+
+    .timeline-item p {
+      font-size: 0.85rem;
+      color: #ccc;
+    }
+
+    footer {
+      background: linear-gradient(120deg, #0a004a, #1c0063);
+      height: 150px;
+      color: #ccc;
+      box-shadow: 0 -2px 10px rgba(111, 158, 255, 0.3);
+      animation: fadeIn 2s ease;
+    }
+
+    .footer {
+      display: flex;
+      padding: 23px 122px;
+      justify-content: space-evenly;
+    }
+
+    .footer h3 {
+      color: #a48add;
+      text-shadow: 0 0 10px #a48add;
+    }
+
+    .footer ul {
+      list-style: none;
+    }
+
+    .footer ul li {
+      transition: 0.3s;
+    }
+
+    .footer ul li:hover {
+      color: #6f9eff;
+      text-shadow: 0 0 10px #6f9eff;
+    }
+
+    footer .footer-rights {
+      text-align: center;
+      color: #888;
+      padding: 12px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* ✨ Smooth entrance animation */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav>
+      <div class="left">Gayatri's Portfolio</div>
+
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="skills.html">Skills</a></li>
+        <li><a href="project.html">Projects</a></li>
+        <li><a href="contact.html">Contact Me</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="firstSection">
+      <div class="leftSection">
+        Hi, My name is <span class="purple">Gayatri</span>
+        <div>and I am a passionate</div>
+        <span id="element"></span>
+        <div class="button">
+          <section id="resume">
+            <a href="UIUX RESUME (1).pdf" download="Gayatri_Shinde_Resume.pdf">
+              <button class="btn">📄 Download Resume</button>
+            </a>
+          </section>
+          <a href="https://github.com/" target="_blank">
+            <button class="btn">🌐 Visit Github</button>
+          </a>
+        </div>
+      </div>
+      <div class="rightSection">
+        <img src="dev.png" alt="Profile Image" />
+      </div>
+    </section>
+
+    <hr />
+
+    <section class="secondSection">
+      <span class="text-gray">My Journey So Far</span>
+      <h1>Work & Skills Timeline</h1>
+      <div class="timeline">
+        <div class="timeline-item">
+          <img src="htmlcss.png" alt="HTML" />
+          <h3>HTML & CSS Developer</h3>
+          <p>Built responsive layouts and styled modern websites.</p>
+        </div>
+        <div class="timeline-item">
+          <img src="js.png.png" alt="JavaScript" />
+          <h3>JavaScript Programmer</h3>
+          <p>Developed interactive UIs and dynamic features.</p>
+        </div>
+        <div class="timeline-item">
+          <img src="py.png.png" alt="Python" />
+          <h3>Python Learner</h3>
+          <p>Practiced scripting, automation, and basic projects.</p>
+        </div>
+        <div class="timeline-item">
+          <img src="java.ong.png" alt="Java" />
+          <h3>Java Enthusiast</h3>
+          <p>Studied OOP concepts and developed small applications.</p>
+        </div>
+        <div class="timeline-item">
+          <img src="figma.png" alt="Figma" />
+          <h3>Figma Designer</h3>
+          <p>Designed wireframes and UI mockups for web projects.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer">
+        <div class="footer-first">
+          <h3>Gayatri Developer Portfolio</h3>
+        </div>
+        <div class="footer-second">
+          <ul>
+            <li>Home</li>
+            <li>About</li>
+            <li>Services</li>
+            <li>Contact</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-rights">
+        Copyright &#169; gayatriportfolio.com | All rights reserved
+      </div>
+    </footer>
+  </main>
+
+  <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+  <script>
+    var typed = new Typed('#element', {
+      strings: ['Web Developer 💻', 'Figma Designer 🎨', 'Frontend Enthusiast ⚡'],
+      typeSpeed: 50,
+      backSpeed: 25,
+      loop: true,
+    });
+  </script>
+</body>
+
+</html>
